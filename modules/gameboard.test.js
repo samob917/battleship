@@ -1,0 +1,14 @@
+const Gameboard = require('./gameboard')
+
+
+test('Place ship of length 3 at coordinate (0,0) going down', () => {
+    let gameboard = Gameboard()
+    expect(gameboard.place(3, [0,0], 'down')).toBe(true)
+})
+
+test('Place ship of length 3 at coordinate (9,9) going right', () => {
+    let gameboard = Gameboard()
+    expect(gameboard.place(3, [9,9], 'right')).toBe(false)
+})
+
+
