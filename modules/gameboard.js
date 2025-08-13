@@ -47,6 +47,18 @@ function Gameboard() {
         }
         return true
     }
+
+    gameboard.receiveAttack = function (coordinates) {
+        let x = coordinates[0]
+        let y = coordinates[1]
+        let potentialShip = gameboard.board[x][y]
+        if (potentialShip) {
+            potentialShip.hit()
+            return true
+        } else {
+            return false
+        }
+    }
     return gameboard
 }
 

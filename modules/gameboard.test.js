@@ -11,4 +11,15 @@ test('Place ship of length 3 at coordinate (9,9) going right', () => {
     expect(gameboard.place(3, [9,9], 'right')).toBe(false)
 })
 
+test('Hit a ship with an attack', () => {
+    let gameboard = Gameboard()
+    gameboard.place(2, [0,0], 'down')
+    expect(gameboard.receiveAttack([0,0])).toBe(true)
+})
+
+test('Miss a ship with an attack', () => {
+    let gameboard = Gameboard()
+    gameboard.place(2, [0,0], 'down')
+    expect(gameboard.receiveAttack([4,4])).toBe(false)
+})
 
