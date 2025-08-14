@@ -7,8 +7,12 @@ function Gameboard() {
         gameboard.board[i] = Array(10);
     }
     gameboard.misses = []
+    gameboard.ships = []
+    gameboard.allSunk = true
     gameboard.place = function (length, coordinates, direction) {
         let ship = Ship(length);
+        gameboard.ships.push(ship)
+        gameboard.allSunk = false
         const i = coordinates[0];
         const j = coordinates[1];
         switch (direction) {
@@ -54,11 +58,22 @@ function Gameboard() {
         let potentialShip = gameboard.board[x][y]
         if (potentialShip) {
             potentialShip.hit()
+            gameboard.allSunk = gameboard.checkAllSunk()
             return true
         } else {
             gameboard.misses.push([x,y])
+            gameboard.allSunk = gameboard.checkAllSunk()
             return false
         }
+    }
+
+    gameboard.checkAllSunk = function () {
+        for (ship of gameboard.ships) {
+            if (!ship.isSunk()) {
+                return false
+            }
+        }
+        return true
     }
     return gameboard
 }

@@ -29,3 +29,19 @@ test('Gameboard tracks miss at (4,4)', () => {
     gameboard.receiveAttack([4,4])
     expect(gameboard.misses).toEqual([[4,4]])
 })
+
+test('All ships sunk should be False', () => {
+    let gameboard = Gameboard()
+    gameboard.place(2, [0,0], 'down')
+    gameboard.receiveAttack([4,4])
+    expect(gameboard.allSunk).toBe(false)
+})
+
+test('All ships sunk should be True', () => {
+    let gameboard = Gameboard()
+    gameboard.place(2, [0,0], 'down')
+    gameboard.receiveAttack([0,0])
+    gameboard.receiveAttack([0,1])
+    expect(gameboard.allSunk).toBe(true)
+})
+
