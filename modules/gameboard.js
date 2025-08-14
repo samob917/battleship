@@ -6,7 +6,7 @@ function Gameboard() {
     for (let i = 0; i < 10; i++) {
         gameboard.board[i] = Array(10);
     }
-
+    gameboard.misses = []
     gameboard.place = function (length, coordinates, direction) {
         let ship = Ship(length);
         const i = coordinates[0];
@@ -56,6 +56,7 @@ function Gameboard() {
             potentialShip.hit()
             return true
         } else {
+            gameboard.misses.push([x,y])
             return false
         }
     }

@@ -23,3 +23,9 @@ test('Miss a ship with an attack', () => {
     expect(gameboard.receiveAttack([4,4])).toBe(false)
 })
 
+test('Gameboard tracks miss at (4,4)', () => {
+    let gameboard = Gameboard()
+    gameboard.place(2, [0,0], 'down')
+    gameboard.receiveAttack([4,4])
+    expect(gameboard.misses).toEqual([[4,4]])
+})
