@@ -1,7 +1,7 @@
-import Gameboard from "./gameboard"
+const Gameboard = require("./gameboard")
 
 function Player() {
-    player = {}
+    let player = {};
     player.gameboard = Gameboard();
     return player
 }
