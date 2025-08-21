@@ -1,4 +1,4 @@
-let Ship = require('./ship')
+const Ship = require('./ship')
 
 function Gameboard() {
     let gameboard = {}

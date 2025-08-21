@@ -1,4 +1,4 @@
-const Gameboard = require('./gameboard')
+const Gameboard = require("./gameboard")
 
 
 test('Place ship of length 3 at coordinate (0,0) going down', () => {
