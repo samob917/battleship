@@ -21,7 +21,7 @@ function Gameboard() {
                     return false
                 }
                 for (let d=0; d<length; d++) {
-                    gameboard.board[i][j-d] = ship
+                    gameboard.board[j-d][i] = ship
                 }
                 break;
             case 'down':
@@ -29,7 +29,7 @@ function Gameboard() {
                     return false
                 }
                 for (let d=0; d<length; d++) {
-                    gameboard.board[i][j+d] = ship
+                    gameboard.board[j+d][i] = ship
                 }
                 break;
             case 'right':
@@ -37,7 +37,7 @@ function Gameboard() {
                     return false
                 }
                 for (let d=0; d<length; d++) {
-                    gameboard.board[i+d][j] = ship
+                    gameboard.board[j][i+d] = ship
                 }
                 break;
             case 'left':
@@ -45,7 +45,7 @@ function Gameboard() {
                     return false
                 }
                 for (let d=0; d<length; d++) {
-                    gameboard.board[i-d][j] = ship
+                    gameboard.board[j][i-d] = ship
                 }
                 break;
         }
