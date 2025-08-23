@@ -28,4 +28,5 @@ time, mark, audio, video {
     display: grid;
     grid-template-columns: repeat(10, 20px);
     grid-template-rows: repeat(10, 20px);
+    padding: 20px;
 }

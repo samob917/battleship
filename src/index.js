@@ -20,6 +20,10 @@ const p1Board = document.querySelector("#p1Div .board");
 for (let i = 0; i < 10; i++) {
     for (let j = 0; j < 10; j++) {
         let newDiv = document.createElement("div")
+        newDiv.style.border = "1px solid black"
+        newDiv.addEventListener("click", () => {
+            newDiv.style.background = "red"
+        })
         if (Player1.gameboard.board[i][j]) {
             newDiv.textContent = "x";
         }
@@ -31,6 +35,7 @@ const p2Board = document.querySelector("#p2Div .board");
 for (let i = 0; i < 10; i++) {
     for (let j = 0; j < 10; j++) {
         let newDiv = document.createElement("div")
+        newDiv.style.border = "1px solid black"
         if (Player2.gameboard.board[i][j]) {
             newDiv.textContent = "x";
         }
