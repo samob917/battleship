@@ -26,6 +26,9 @@ for (let i = 0; i < 10; i++) {
         })
         if (Player1.gameboard.board[i][j]) {
             newDiv.textContent = "x";
+            newDiv.addEventListener("click", () => {
+                newDiv.style.background = "green"
+            })
         }
         p1Board.appendChild(newDiv)
     }
