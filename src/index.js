@@ -1,5 +1,6 @@
 const Player = require("./player")
 const Style = require("./style.css")
+const makeBoard = require("./makeBoard")
 
 Player1 = Player()
 Player1.gameboard.place(3, [1,1], "down")
@@ -17,33 +18,9 @@ p1Div.appendChild(test)
 
 
 const p1Board = document.querySelector("#p1Div .board");
-for (let i = 0; i < 10; i++) {
-    for (let j = 0; j < 10; j++) {
-        let newDiv = document.createElement("div")
-        newDiv.style.border = "1px solid black"
-        newDiv.addEventListener("click", () => {
-            newDiv.style.background = "red"
-        })
-        if (Player1.gameboard.board[i][j]) {
-            newDiv.textContent = "x";
-            newDiv.addEventListener("click", () => {
-                newDiv.style.background = "green"
-            })
-        }
-        p1Board.appendChild(newDiv)
-    }
-}
+makeBoard(Player1, p1Board)
 
 const p2Board = document.querySelector("#p2Div .board");
-for (let i = 0; i < 10; i++) {
-    for (let j = 0; j < 10; j++) {
-        let newDiv = document.createElement("div")
-        newDiv.style.border = "1px solid black"
-        if (Player2.gameboard.board[i][j]) {
-            newDiv.textContent = "x";
-        }
-        p2Board.appendChild(newDiv)
-    }
-}
+makeBoard(Player2, p2Board)
 
 
