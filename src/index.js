@@ -24,3 +24,11 @@ const p2Board = document.querySelector("#p2Div .board");
 makeBoard(Player2, p2Board)
 
 
+function gameController() {
+
+}
+
+function screenController() {
+    
+}
+
