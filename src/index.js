@@ -24,11 +24,18 @@ const p2Board = document.querySelector("#p2Div .board");
 makeBoard(Player2, p2Board)
 
 
-function gameController() {
+function gameController(player1Name = "P1", player2Name = "p2", prevWinner = null) {
+    let playerTurn;
+    if (prevWinner === null) {
+        playerTurn = 
+    } else {
+        playerTurn = prevWinner === player1Name ? player1Name : player2Name
+    }
+
 
 }
 
 function screenController() {
-    
+
 }
 
