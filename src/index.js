@@ -25,15 +25,24 @@ makeBoard(Player2, p2Board)
 
 
 function gameController(player1Name = "P1", player2Name = "p2", prevWinner = null) {
-    let playerTurn;
-    if (prevWinner === null) {
-        playerTurn = 
-    } else {
-        playerTurn = prevWinner === player1Name ? player1Name : player2Name
+    const getPlayerTurn = function () {
+        if (prevWinner === null) {
+        playerTurn = Math.random() < 0.5 ? player1Name : player2Name
+        } else {
+            playerTurn = prevWinner === player1Name ? player1Name : player2Name
+        }
+        return playerTurn
+    }
+    
+
+    return {
+        getPlayerTurn
     }
 
-
 }
+const game = gameController() 
+console.log(game.getPlayerTurn())
+
 
 function screenController() {
 
