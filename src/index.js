@@ -24,24 +24,74 @@ const p2Board = document.querySelector("#p2Div .board");
 makeBoard(Player2, p2Board)
 
 
-function gameController(player1Name = "P1", player2Name = "p2", prevWinner = null) {
-    const getPlayerTurn = function () {
-        if (prevWinner === null) {
-        playerTurn = Math.random() < 0.5 ? player1Name : player2Name
-        } else {
-            playerTurn = prevWinner === player1Name ? player1Name : player2Name
-        }
-        return playerTurn
-    }
+function gameController(player1 = Player1, player2 = Player2, prevWinner = null) {
+    /* 
+    The gameController should be able to play a full game. Pick whoever goes first, they 
+    make an attack, the attack either hits or misses. If hits check if game over, 
+    if not, they attack again, otherwise end. If misses, other players turn
+
+    */
     
+    let gameOver = false
+    let winner = null
+
+    const getFirstTurn = function () {
+        if (prevWinner === null) {
+            toSet = Math.random() < 0.5 ? player1 : player2
+            return toSet
+        } else {
+            toSet = prevWinner === player1 ? player1 : player2
+            return toSet
+        }
+    }
+    let playerTurn = getFirstTurn()
+    
+    const getPlayerTurn = function () {
+            return playerTurn
+    }
+    const setPlayerTurn = function (player) {
+        playerTurn = player
+    }
+
+    const switchPlayer = function () {
+        setPlayerTurn(getPlayerTurn() === player1 ? player2 : player1)
+    }
+
+    const setWinner = function (player) {
+        winner = player
+    }
+
+    const attack = function (coordinates) {
+        if (!gameOver) {
+            targetPlayer = getPlayerTurn() === player1 ? player2 : player1
+            targetPlayer.gameboard.recieveAttack(coordinates)
+            gameOver = targetPlayer.gameboard.checkAllSunk()
+            if (gameOver) {
+                setWinner(getPlayerTurn())
+            } else {
+                setPlayerTurn(switchPlayer())
+            }
+        }
+    }
+
+    const getWinner = function() {
+        return winner
+    }
+
+    const getGameOver = function () {
+        return gameOver
+    }
 
     return {
-        getPlayerTurn
+        getWinner,
+        getPlayerTurn,
+        attack,
+        getGameOver
     }
-
 }
 const game = gameController() 
 console.log(game.getPlayerTurn())
+console.log(game.attack([1,2]))
 
 
 function screenController() {

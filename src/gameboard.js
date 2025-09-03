@@ -52,7 +52,7 @@ function Gameboard() {
         return true
     }
 
-    gameboard.receiveAttack = function (coordinates) {
+    gameboard.recieveAttack = function (coordinates) {
         let x = coordinates[0]
         let y = coordinates[1]
         let potentialShip = gameboard.board[x][y]
