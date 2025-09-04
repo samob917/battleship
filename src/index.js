@@ -5,6 +5,8 @@ const makeBoard = require("./makeBoard")
 Player1 = Player()
 Player1.gameboard.place(3, [1,1], "down")
 Player1.gameboard.place(5, [4,4], "right")
+Player1.gameboard.misses.push([0,3])
+Player1.gameboard.hits.push([1,1])
 
 Player2 = Player()
 Player2.gameboard.place(2, [2,3], "up")
@@ -95,6 +97,8 @@ console.log(game.attack([1,2]))
 
 
 function screenController() {
+
+
 
 }
 

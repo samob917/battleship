@@ -7,6 +7,7 @@ function Gameboard() {
         gameboard.board[i] = Array(10);
     }
     gameboard.misses = []
+    gameboard.hits = []
     gameboard.ships = []
     gameboard.allSunk = true
     gameboard.place = function (length, coordinates, direction) {
@@ -57,6 +58,7 @@ function Gameboard() {
         let y = coordinates[1]
         let potentialShip = gameboard.board[x][y]
         if (potentialShip) {
+            gameboard.hits.push([x,y])
             potentialShip.hit()
             gameboard.allSunk = gameboard.checkAllSunk()
             return true
