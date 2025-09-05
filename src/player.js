@@ -1,8 +1,9 @@
 const Gameboard = require("./gameboard")
 
-function Player() {
+function Player(name) {
     let player = {};
     player.gameboard = Gameboard();
+    player.name = name;
     return player
 }
 
