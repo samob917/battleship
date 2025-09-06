@@ -1,6 +1,5 @@
 const Player = require("./player")
 const Style = require("./style.css")
-const makeBoard = require("./makeBoard")
 
 Player1 = Player("Player 1")
 Player1.gameboard.place(3, [1,1], "down")
@@ -66,10 +65,12 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
     const attack = function (coordinates) {
         if (!gameOver) {
             targetPlayer = getPlayerTurn() === player1.name ? player2 : player1
-            targetPlayer.gameboard.recieveAttack(coordinates)
+            let hit = targetPlayer.gameboard.recieveAttack(coordinates)
             gameOver = targetPlayer.gameboard.checkAllSunk()
             if (gameOver) {
                 setWinner(getPlayerTurn())
+            } else if (hit) {
+                console.log("Nice Hit")
             } else {
                 switchPlayer()
             }
@@ -97,6 +98,46 @@ console.log(game.attack([1,2]))
 
 
 function screenController(p1, p1Board, p2, p2Board, game) {
+    const arrInList = function (list, arr) {
+        for (compArr of list) {
+            if (arr[0] === compArr[0] & arr[1] === compArr[1]) {
+                return true
+            }
+        }
+        return false
+    }
+
+    const makeBoard = function (Player, boardDiv) {
+        boardDiv.innerHTML = ""
+        for (let i = 0; i < 10; i++) {
+            for (let j = 0; j < 10; j++) {
+                let newDiv = document.createElement("div")
+                newDiv.dataset.row = i;
+                newDiv.dataset.column = j;
+                newDiv.dataset.name = Player.name
+                if (arrInList(Player.gameboard.hits,[i,j])) {
+                    newDiv.style.background = "green"
+                } else if (arrInList(Player.gameboard.misses,[i,j])) {
+                    newDiv.style.background = "red"
+                }
+
+                newDiv.style.border = "1px solid black"
+                /* newDiv.addEventListener("click", () => {
+                    newDiv.style.background = "red"
+                })
+                if (Player.gameboard.board[i][j]) {
+                    newDiv.textContent = "x";
+                    newDiv.addEventListener("click", () => {
+                        newDiv.style.background = "green"
+                    })
+                }
+                    */
+
+                boardDiv.appendChild(newDiv)
+            }
+        }
+    }
+
     const writeScreen = function () {
         makeBoard(p1, p1Board);
         makeBoard(p2, p2Board)
@@ -108,6 +149,20 @@ function screenController(p1, p1Board, p2, p2Board, game) {
         console.log(game.getPlayerTurn())
         turn.textContent = game.getPlayerTurn();
     }
+
+    const handleClick = function (e) {
+        const row = e.target.dataset.row
+        const col = e.target.dataset.column
+        const playerName = e.target.dataset.name
+        if (playerName !== game.getPlayerTurn()) {
+            console.log(row, col, playerName)
+            game.attack([Number(row), Number(col)])
+            displayTurn()
+            writeScreen()
+        }
+    }
+    p1Board.addEventListener("click", handleClick)
+    p2Board.addEventListener("click", handleClick)
 
     return {
         writeScreen,

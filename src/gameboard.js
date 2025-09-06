@@ -54,6 +54,7 @@ function Gameboard() {
     }
 
     gameboard.recieveAttack = function (coordinates) {
+        console.log(coordinates)
         let x = coordinates[0]
         let y = coordinates[1]
         let potentialShip = gameboard.board[x][y]
