@@ -69,6 +69,7 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
             gameOver = targetPlayer.gameboard.checkAllSunk()
             if (gameOver) {
                 setWinner(getPlayerTurn())
+                console.log("Winner is", getWinner())
             } else if (hit) {
                 console.log("Nice Hit")
             } else {
@@ -98,6 +99,7 @@ console.log(game.attack([1,2]))
 
 
 function screenController(p1, p1Board, p2, p2Board, game) {
+    let gameRunner = game
     const arrInList = function (list, arr) {
         for (compArr of list) {
             if (arr[0] === compArr[0] & arr[1] === compArr[1]) {
@@ -120,19 +122,7 @@ function screenController(p1, p1Board, p2, p2Board, game) {
                 } else if (arrInList(Player.gameboard.misses,[i,j])) {
                     newDiv.style.background = "red"
                 }
-
                 newDiv.style.border = "1px solid black"
-                /* newDiv.addEventListener("click", () => {
-                    newDiv.style.background = "red"
-                })
-                if (Player.gameboard.board[i][j]) {
-                    newDiv.textContent = "x";
-                    newDiv.addEventListener("click", () => {
-                        newDiv.style.background = "green"
-                    })
-                }
-                    */
-
                 boardDiv.appendChild(newDiv)
             }
         }
@@ -157,12 +147,46 @@ function screenController(p1, p1Board, p2, p2Board, game) {
         if (playerName !== game.getPlayerTurn()) {
             console.log(row, col, playerName)
             game.attack([Number(row), Number(col)])
-            displayTurn()
-            writeScreen()
+            if (game.getGameOver()) {
+                displayWinner()
+                writeScreen()
+                addNewGame()
+            } else {
+                displayTurn()
+                writeScreen()
+            }
         }
     }
     p1Board.addEventListener("click", handleClick)
     p2Board.addEventListener("click", handleClick)
+
+    const displayWinner = function () {
+        const winner = document.querySelector(".winner")
+        const turn = document.querySelector(".turn")
+        winner.textContent = `${game.getWinner()} Wins!`
+        turn.textContent = ''
+    }
+
+    const addNewGame = function () {
+        const main = document.querySelector(".main")
+        const newGame = document.createElement("button")
+        const winner = document.querySelector(".winner")
+        newGame.textContent = "Start New Game"
+        newGame.addEventListener("click", (e) => {
+            p1.gameboard.resetData()
+            p2.gameboard.resetData()
+            game = gameController(p1, p2, game.getWinner())
+            displayTurn()
+            writeScreen()
+            winner.textContent=""
+            e.target.parentNode.removeChild(e.target)
+        })
+        main.appendChild(newGame)
+    }
+
+    const placeShips = function (player) {
+        
+    }
 
     return {
         writeScreen,

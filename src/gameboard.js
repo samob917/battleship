@@ -78,6 +78,14 @@ function Gameboard() {
         }
         return true
     }
+
+    gameboard.resetData = function () {
+        gameboard.misses = []
+        gameboard.hits = []
+        gameboard.ships = []
+        gameboard.allSunk = true
+    }
+
     return gameboard
 }
 
