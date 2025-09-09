@@ -86,11 +86,22 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
         return gameOver
     }
 
+    const placeShips = function (player) {
+        console.log("You get to place 4 ships.")
+        console.log("Ship of length 4:")
+        let ship1Coords = prompt("Provide x,y").split(",")
+        let ship1Direction = prompt("Direction")
+        ship1Coords = [Number(ship1Coords[0]), Number(ship1Coords[1])]
+        player.gameboard.place(4, ship1Coords, ship1Direction)
+        
+    }
+
     return {
         getWinner,
         getPlayerTurn,
         attack,
-        getGameOver
+        getGameOver,
+        placeShips
     }
 }
 const game = gameController() 
@@ -184,10 +195,6 @@ function screenController(p1, p1Board, p2, p2Board, game) {
         main.appendChild(newGame)
     }
 
-    const placeShips = function (player) {
-        
-    }
-
     return {
         writeScreen,
         displayTurn
@@ -195,6 +202,7 @@ function screenController(p1, p1Board, p2, p2Board, game) {
 }
 
 
+game.placeShips(Player1)
 const screen = screenController(Player1, p1Board, Player2, p2Board, game)
 screen.writeScreen()
 screen.displayTurn()
