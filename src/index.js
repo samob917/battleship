@@ -156,6 +156,21 @@ function screenController(p1, p1Board, p2, p2Board, game) {
         turn.textContent = game.getPlayerTurn();
     }
 
+    const botTurn = function () {
+        while (p2.name === game.getPlayerTurn()) {
+            let coords = [Math.floor(Math.random()*10), Math.floor(Math.random()*10)]
+            game.attack(coords)
+            if (game.getGameOver()) {
+                displayWinner()
+                writeScreen()
+                addNewGame()
+            } else {
+                displayTurn()
+                writeScreen()
+            }
+        }
+    }
+
     const handleClick = function (e) {
         const row = e.target.dataset.row
         const col = e.target.dataset.column
@@ -170,6 +185,7 @@ function screenController(p1, p1Board, p2, p2Board, game) {
             } else {
                 displayTurn()
                 writeScreen()
+                botTurn()
             }
         }
     }
@@ -192,6 +208,8 @@ function screenController(p1, p1Board, p2, p2Board, game) {
             p1.gameboard.resetData()
             p2.gameboard.resetData()
             game = gameController(p1, p2, game.getWinner())
+            game.placeShipsRandom(p2, [3, 2, 1])
+            game.placeShipsPrompt(p1, [3, 2, 1])
             displayTurn()
             writeScreen()
             winner.textContent=""
