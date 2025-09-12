@@ -2,21 +2,7 @@ const Player = require("./player")
 const Style = require("./style.css")
 
 Player1 = Player("Player 1")
-Player1.gameboard.place(3, [1,1], "down")
-Player1.gameboard.place(5, [4,4], "right")
-Player1.gameboard.misses.push([0,3])
-Player1.gameboard.hits.push([1,1])
-
 Player2 = Player("Player 2")
-Player2.gameboard.place(2, [2,3], "up")
-Player2.gameboard.place(6, [3,4], "right")
-
-const p1Div = document.querySelector("#p1Div")
-const test = document.createElement("h2")
-test.textContent = "Hello World"
-p1Div.appendChild(test)
-
-
 
 const p1Board = document.querySelector("#p1Div .board");
 const p2Board = document.querySelector("#p2Div .board");
@@ -86,7 +72,7 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
         return gameOver
     }
 
-    const placeShips = function (player, shipLengths) {
+    const placeShipsPrompt = function (player, shipLengths) {
         for (let i=0; i < shipLengths.length; i++) {
             let ship1Coords = prompt(`Provide x,y for ship of length ${shipLengths[i]}`).split(",")
             let ship1Direction = prompt("Direction")
@@ -95,17 +81,37 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
         }   
     }
 
+    const placeShipsRandom = function (player, shipLengths) {
+        for (let i=0; i < shipLengths.length; i++) {
+            placed = false
+            while (!placed) {
+                let shipCoords = [Math.floor(Math.random()*10), Math.floor(Math.random()*10)]
+                let directionDecision = Math.floor(Math.random()*4)
+                let direction
+                console.log(directionDecision)
+                if (directionDecision === 0) {
+                    direction = "right"
+                } else if (directionDecision === 1) {
+                    direction = "left"
+                } else if (directionDecision === 2) {
+                    direction = "up"
+                } else { 
+                    direction = "down"
+                }
+                placed = player.gameboard.place(shipLengths[i], shipCoords, direction)
+            }
+        }   
+    }
+
     return {
         getWinner,
         getPlayerTurn,
         attack,
         getGameOver,
-        placeShips
+        placeShipsPrompt,
+        placeShipsRandom
     }
 }
-const game = gameController() 
-console.log(game.getPlayerTurn())
-console.log(game.attack([1,2]))
 
 
 function screenController(p1, p1Board, p2, p2Board, game) {
@@ -199,9 +205,9 @@ function screenController(p1, p1Board, p2, p2Board, game) {
         displayTurn
     }
 }
-
-
-game.placeShips(Player1, [3, 2, 1])
+const game = gameController() 
+game.placeShipsRandom(Player2, [3, 2, 1])
+game.placeShipsPrompt(Player1, [3, 2, 1])
 const screen = screenController(Player1, p1Board, Player2, p2Board, game)
 screen.writeScreen()
 screen.displayTurn()
