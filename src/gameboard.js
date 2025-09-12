@@ -84,6 +84,10 @@ function Gameboard() {
         gameboard.hits = []
         gameboard.ships = []
         gameboard.allSunk = true
+        gameboard.board = []
+        for (let i = 0; i < 10; i++) {
+            gameboard.board[i] = Array(10);
+        }
     }
 
     return gameboard

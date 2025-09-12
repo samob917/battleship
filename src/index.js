@@ -138,6 +138,10 @@ function screenController(p1, p1Board, p2, p2Board, game) {
                 } else if (arrInList(Player.gameboard.misses,[i,j])) {
                     newDiv.style.background = "red"
                 }
+                if (Player.gameboard.board[i][j]) {
+                    newDiv.textContent = "x"
+                }
+                console.log(Player.gameboard.board[i][j])
                 newDiv.style.border = "1px solid black"
                 boardDiv.appendChild(newDiv)
             }
@@ -159,11 +163,14 @@ function screenController(p1, p1Board, p2, p2Board, game) {
     const botTurn = function () {
         while (p2.name === game.getPlayerTurn()) {
             let coords = [Math.floor(Math.random()*10), Math.floor(Math.random()*10)]
-            game.attack(coords)
+            if (!arrInList(p1.gameboard.hits, coords) & !arrInList(p1.gameboard.misses, coords)) {
+                game.attack(coords)
+            }
             if (game.getGameOver()) {
                 displayWinner()
                 writeScreen()
                 addNewGame()
+                break
             } else {
                 displayTurn()
                 writeScreen()
@@ -214,13 +221,17 @@ function screenController(p1, p1Board, p2, p2Board, game) {
             writeScreen()
             winner.textContent=""
             e.target.parentNode.removeChild(e.target)
+            if (game.getPlayerTurn() === Player2.name) {
+                screen.botTurn()
+            }
         })
         main.appendChild(newGame)
     }
 
     return {
         writeScreen,
-        displayTurn
+        displayTurn,
+        botTurn
     }
 }
 const game = gameController() 
@@ -229,6 +240,9 @@ game.placeShipsPrompt(Player1, [3, 2, 1])
 const screen = screenController(Player1, p1Board, Player2, p2Board, game)
 screen.writeScreen()
 screen.displayTurn()
+if (game.getPlayerTurn() === Player2.name) {
+    screen.botTurn()
+}
 /* 
 Plan:
     Write boards to screen. Say who's turn it is. 

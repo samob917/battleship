@@ -6,7 +6,7 @@ function Ship(length) {
         ship.hits++
     }
     ship.isSunk = function () {
-        if (ship.length === ship.hits) {
+        if (ship.length <= ship.hits) {
             return true
         } else {
             return false
