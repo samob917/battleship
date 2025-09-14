@@ -52,6 +52,7 @@ function gameController(player1 = Player1, player2 = Player2, prevWinner = null)
         if (!gameOver) {
             targetPlayer = getPlayerTurn() === player1.name ? player2 : player1
             let hit = targetPlayer.gameboard.recieveAttack(coordinates)
+            console.log(targetPlayer)
             gameOver = targetPlayer.gameboard.checkAllSunk()
             if (gameOver) {
                 setWinner(getPlayerTurn())
@@ -138,10 +139,9 @@ function screenController(p1, p1Board, p2, p2Board, game) {
                 } else if (arrInList(Player.gameboard.misses,[i,j])) {
                     newDiv.style.background = "red"
                 }
-                if (Player.gameboard.board[i][j]) {
+                /*if (Player.gameboard.board[i][j]) {
                     newDiv.textContent = "x"
-                }
-                console.log(Player.gameboard.board[i][j])
+                }*/
                 newDiv.style.border = "1px solid black"
                 boardDiv.appendChild(newDiv)
             }

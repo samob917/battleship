@@ -12,8 +12,6 @@ function Gameboard() {
     gameboard.allSunk = true
     gameboard.place = function (length, coordinates, direction) {
         let ship = Ship(length);
-        gameboard.ships.push(ship)
-        gameboard.allSunk = false
         const i = coordinates[0];
         const j = coordinates[1];
         switch (direction) {
@@ -50,6 +48,8 @@ function Gameboard() {
                 }
                 break;
         }
+        gameboard.ships.push(ship)
+        gameboard.allSunk = false
         return true
     }
 
@@ -71,8 +71,10 @@ function Gameboard() {
     }
 
     gameboard.checkAllSunk = function () {
+        console.log("Checking if all are sunk")
         for (ship of gameboard.ships) {
-            if (!ship.isSunk()) {
+            console.log(ship)
+            if (!ship.sunk) {
                 return false
             }
         }
